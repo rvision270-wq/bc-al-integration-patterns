@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="Transactional outbox pattern for Business Central">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset="1" stop-color="#0f5e63"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5eead4"/></marker></defs>
+<rect width="1280" height="400" rx="16" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica Neue, Helvetica, Arial, sans-serif" text-anchor="middle">
+<rect x="30" y="40" width="650" height="190" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="6 5"/><text x="355.0" y="70" fill="#5eead4" font-size="13" font-weight="700" letter-spacing="2">ONE DATABASE TRANSACTION</text>
+<rect x="720" y="40" width="530" height="190" rx="14" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.18" stroke-dasharray="6 5"/><text x="985.0" y="70" fill="#5eead4" font-size="13" font-weight="700" letter-spacing="2">ASYNCHRONOUS · JOB QUEUE</text>
+<rect x="60" y="100" width="170" height="84" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="145.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">Sales-Post</text><text x="145.0" y="159.0" fill="#99f6e4" font-size="13">invoice posted</text>
+<rect x="270" y="100" width="170" height="84" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="355.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">Event subscriber</text><text x="355.0" y="159.0" fill="#99f6e4" font-size="13">OnAfterPostSalesDoc</text>
+<rect x="480" y="100" width="170" height="84" rx="10" fill="#5eead4" fill-opacity="0.16" stroke="#5eead4" stroke-width="1.6"/><text x="565.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">Outbox table</text><text x="565.0" y="159.0" fill="#99f6e4" font-size="13">status = Pending</text>
+<path d="M232 142.0 L266 142.0" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M442 142.0 L476 142.0" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<rect x="745" y="100" width="140" height="84" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="815.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">Job Queue</text><text x="815.0" y="159.0" fill="#99f6e4" font-size="13">processor</text>
+<rect x="910" y="100" width="140" height="84" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="980.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">HTTP POST</text><text x="980.0" y="159.0" fill="#99f6e4" font-size="13">JSON · idempotent</text>
+<rect x="1075" y="100" width="150" height="84" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="1150.0" y="139.0" fill="#ffffff" font-size="16" font-weight="600">External system</text><text x="1150.0" y="159.0" fill="#99f6e4" font-size="13">ERP · CRM · platform</text>
+<path d="M652 142.0 L741 142.0" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M887 142.0 L906 142.0" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M1052 142.0 L1071 142.0" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<rect x="745" y="290" width="140" height="64" rx="10" fill="#5eead4" fill-opacity="0.16" stroke="#5eead4" stroke-width="1.6"/><text x="815.0" y="319.0" fill="#ffffff" font-size="16" font-weight="600">Sent</text><text x="815.0" y="339.0" fill="#99f6e4" font-size="13">2xx response</text>
+<rect x="910" y="290" width="315" height="64" rx="10" fill="#ffffff" fill-opacity="0.08" stroke="#5eead4" stroke-width="1.6"/><text x="1067.5" y="319.0" fill="#ffffff" font-size="16" font-weight="600">Retry until max attempts</text><text x="1067.5" y="339.0" fill="#99f6e4" font-size="13">then Failed · retry from the list</text>
+<path d="M815 186 L815 286" fill="none" stroke="#5eead4" stroke-width="2" marker-end="url(#a)"/>
+<path d="M840 186 C840 250 1067 250 1067 286" fill="none" stroke="#5eead4" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+<text x="355" y="300" fill="#e2e8f0" font-size="16" font-weight="600">Posting never waits for the network</text><text x="355" y="326" fill="#99f6e4" font-size="13">If posting rolls back, the message rolls back with it.</text></g></svg>
